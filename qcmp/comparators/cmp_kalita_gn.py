@@ -116,6 +116,12 @@ class CMP_Kalita_GN:
         resources = ResourceLayout(
             operand_registers=("a", "b"),
             solution_qubits=(gt[last], lt[last], eq[last]),
+            restored_zero_qubits=(
+                gn_gt[0],
+                gn_lt[0],
+                bit_gt[0],
+                bit_lt[0],
+            ),
         )
         return BuildOutput(
             circuit=qc,
