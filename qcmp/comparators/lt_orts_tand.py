@@ -25,11 +25,14 @@ def temp_and_compute(qc: QuantumCircuit, x, y, a) -> None:
     qc.h(a)
     qc.s(a)
 
-def temp_and_uncompute(qc: QuantumCircuit, y, a, cbit) -> None:
+def temp_and_uncompute(qc, x, y, a, cbit):
     qc.h(a)
     qc.measure(a, cbit)
+
     with qc.if_test((cbit, 1)):
-        qc.z(y)
+        qc.cz(x, y)
+
+    qc.reset(a)
 
 class LT_Orts_TemporaryAND:
     meta = ComparatorMeta(
